@@ -332,7 +332,12 @@ struct EnergySettings: View {
                         .foregroundStyle(.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                DisclosureGroup(isExpanded: $brightnessOptionsExpanded) {
+                DisclosureHeaderRow(isExpanded: $brightnessOptionsExpanded) {
+                    Text(FeatureStrings.recorder(l10n.language).moreOptions)
+                        .font(.subheadline.weight(.medium))
+                    Spacer()
+                }
+                if brightnessOptionsExpanded {
                     VStack(alignment: .leading, spacing: 13) {
                         SettingsRow(symbol: "cursorarrow.rays", title: strings.keysToggle,
                                     caption: strings.keysCaption) {
@@ -395,10 +400,6 @@ struct EnergySettings: View {
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.top, 10)
-                } label: {
-                    Text(FeatureStrings.recorder(l10n.language).moreOptions)
-                        .font(.subheadline.weight(.medium))
                 }
             }
         }
@@ -552,7 +553,7 @@ private struct DisplayRenameButton: View {
         }
         .buttonStyle(.borderless)
         .help(rename)
-        .accessibilityLabel("\(rename) — \(display.label)")
+        .accessibilityLabel(language == .nl ? "\(rename): \(display.label)" : "\(rename) — \(display.label)")
         .alert(rename, isPresented: $editing) {
             TextField(display.name, text: $draft)
             Button(actions.cancel, role: .cancel) {}
